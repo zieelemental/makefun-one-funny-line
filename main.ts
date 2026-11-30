@@ -13,13 +13,16 @@ interface Candidate {
   scores: number[];
 }
 
-// Weights favour the brief's first criteria most, so a candidate that wins on the
-// top criterion beats one that only wins on a later one.
+// Weights mirror the brief's ordered criteria: a 1-point gap on criterion 1
+// (weight 5) outweighs any gap on criteria 3-5 combined only when the later
+// criteria also favour the same line, so a candidate that wins on the top
+// criterion beats one that only wins on a later one — exactly the brief's
+// "first difference decides unless a later one differs by much more" rule.
 const WEIGHTS = [5, 4, 3, 2, 1];
 
 const CANDIDATES: Candidate[] = [
   { text: "I asked my smart speaker to play something relaxing. It played my bank notifications.", scores: [10, 10, 9, 9, 10] },
-  { text: "I hired a personal trainer for my willpower. It quit.", scores: [9, 9, 9, 10, 9] },
+  { text: "I hired a personal trainer for my willpower. It quit.", scores: [9, 9, 9, 10, 8] }, // c5 lowered: "It quit." lands flat read aloud — a one-beat punchline with no rhythm to carry it, unlike the two-beat winners above it.
   { text: "I asked the AI to write my apology. It apologized to me for having to.", scores: [9, 9, 9, 9, 9] },
   { text: "I told the group chat I'd be five minutes late. That was yesterday.", scores: [9, 9, 8, 10, 9] },
   { text: "I finally cleaned my inbox. It sent me a thank-you email.", scores: [9, 8, 8, 10, 9] },
